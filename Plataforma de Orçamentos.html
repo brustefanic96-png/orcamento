@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orçamento — Harmonização Facial Full Face</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #C4A48A;
+    --sand-light: #E8D8CA;
+    --sand-pale: #F5EEE8;
+    --sand-deep: #9B7B60;
+    --sand-dark: #6B5240;
+    --ink: #2C1F14;
+    --ink-mid: #5C4A38;
+    --ink-soft: #8A7060;
+    --white: #FDFAF7;
+    --border: #DDD0C4;
+    --border-light: #EDE3DB;
+    --success: #6B8F71;
+    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-lg: 18px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border-light);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-area {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--sand);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    font-style: italic;
+  }
+  .header-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--border);
+    margin-left: 8px;
+  }
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* STEPPER */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 24px 40px;
+    background: var(--sand-pale);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    cursor: default;
+  }
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: var(--white);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .step.active .step-num {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: #fff;
+  }
+  .step.done .step-num {
+    background: var(--sand-deep);
+    border-color: var(--sand-deep);
+    color: #fff;
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .step.active .step-label { color: var(--ink); font-weight: 500; }
+  .step.done .step-label { color: var(--sand-deep); }
+  .step-connector {
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+    max-width: 40px;
+    margin: 0 4px;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* SECTION PANELS */
+  .panel {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+  .panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-title::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 20px;
+    background: var(--sand);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .panel-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    padding-left: 13px;
+  }
+
+  /* FORM FIELDS */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .form-row.two-col { grid-template-columns: 1fr 1fr; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  input[type="text"], input[type="number"], select, textarea {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--sand);
+    box-shadow: 0 0 0 3px rgba(196,164,138,0.12);
+  }
+  select { appearance: none; cursor: pointer; }
+
+  /* PHOTO UPLOAD */
+  .photo-upload {
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--sand-pale);
+    position: relative;
+  }
+  .photo-upload:hover { border-color: var(--sand); background: #F0E6DC; }
+  .photo-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .photo-upload-icon {
+    font-size: 32px;
+    color: var(--sand);
+    margin-bottom: 8px;
+  }
+  .photo-upload-text { font-size: 13px; color: var(--ink-soft); }
+  .photo-upload-sub { font-size: 11px; color: var(--ink-soft); margin-top: 4px; opacity: 0.7; }
+  .photo-preview {
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--sand-light);
+    display: none;
+    margin: 0 auto 8px;
+  }
+
+  /* TERÇO SECTIONS */
+  .tercio-block {
+    margin-bottom: 28px;
+  }
+  .tercio-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--sand-pale);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    border-left: 3px solid var(--sand);
+  }
+  .tercio-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--sand-dark);
+    letter-spacing: 0.02em;
+  }
+  .tercio-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  /* PONTOS */
+  .pontos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ponto-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .ponto-row.active {
+    border-color: var(--sand-light);
+    background: var(--sand-pale);
+  }
+  .ponto-nome {
+    font-size: 13px;
+    color: var(--ink);
+    flex: 1;
+    line-height: 1.3;
+  }
+  .ponto-nome small {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .ml-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .ml-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--sand-deep);
+    font-weight: 300;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+  .ml-btn:hover { background: var(--sand-pale); border-color: var(--sand); }
+  .ml-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    min-width: 36px;
+    text-align: center;
+    background: var(--sand-pale);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 4px 6px;
+  }
+  .ml-unit { font-size: 11px; color: var(--ink-soft); }
+
+  /* SUMMARY BAR */
+  .summary-bar {
+    position: sticky;
+    bottom: 0;
+    background: var(--white);
+    border-top: 1px solid var(--border-light);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+  .summary-totals {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  .summary-item {
+    text-align: center;
+  }
+  .summary-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--sand);
+    line-height: 1;
+  }
+  .summary-lbl {
+    font-size: 10px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    padding: 12px 28px;
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary {
+    background: var(--sand);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--sand-deep); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-mid);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--sand-pale); border-color: var(--sand-light); }
+
+  /* PRICING PANEL */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .price-card {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 20px;
+    background: var(--sand-pale);
+  }
+  .price-card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .price-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .currency-prefix {
+    font-size: 13px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* RESUMO ORÇAMENTO */
+  .orcamento-section {
+    margin-bottom: 20px;
+  }
+  .orcamento-tercio-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 0 6px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 8px;
+  }
+  .orcamento-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+  }
+  .orcamento-row:last-child { border-bottom: none; }
+  .orcamento-ponto { color: var(--ink); }
+  .orcamento-ml { color: var(--ink-soft); font-size: 12px; }
+  .orcamento-price { color: var(--ink); font-weight: 500; }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 0;
+    border-top: 2px solid var(--sand-light);
+    margin-top: 8px;
+  }
+  .total-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .total-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--sand-deep);
+    font-weight: 500;
+  }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* PRINT PREVIEW */
+  .print-doc {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 48px;
+    font-family: 'Inter', sans-serif;
+  }
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--sand-light);
+    margin-bottom: 28px;
+  }
+  .print-logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--sand);
+  }
+  .print-logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .print-doc-info {
+    text-align: right;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .print-paciente-box {
+    background: var(--sand-pale);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 32px;
+  }
+  .print-paciente-field { font-size: 13px; }
+  .print-paciente-label { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .print-paciente-val { font-weight: 500; color: var(--ink); }
+  .print-title-section {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .print-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+  }
+  .print-total-area {
+    background: var(--sand-pale);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .print-total-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .print-total-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--sand-deep);
+    font-weight: 500;
+  }
+  .print-footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: center;
+    line-height: 1.6;
+  }
+  .print-nota {
+    font-style: italic;
+    background: var(--sand-pale);
+    border-left: 3px solid var(--sand-light);
+    padding: 12px 16px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+  }
+  .obs-field {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  /* PROCEDIMENTOS ADICIONAIS */
+  .proc-item {
+    display: grid;
+    grid-template-columns: 180px 1fr 160px 28px;
+    gap: 10px;
+    align-items: start;
+    padding: 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .proc-item:hover { border-color: var(--border); }
+  .proc-price-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .proc-price-prefix {
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .proc-remove {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'Inter', sans-serif;
+  }
+  .proc-remove:hover { background: #FDF0F0; border-color: #E8BBBB; color: #B05050; }
+  .btn-add-proc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1.5px dashed var(--sand-light);
+    border-radius: var(--radius-sm);
+    background: var(--sand-pale);
+    color: var(--sand-deep);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-add-proc:hover { background: #EDE0D4; border-color: var(--sand); }
+  .proc-subtotal {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .proc-subtotal strong { color: var(--ink); font-weight: 500; }
+  .proc-field-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 5px;
+  }
+
+  @media print {
+    @page {
+      margin: 1.2cm;
+      size: A4;
+      /* Suprime cabeçalho e rodapé automáticos do navegador */
+      margin-header: 0;
+      margin-footer: 0;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { -webkit-print-color-adjust: exact; }
+    .header, .stepper, .summary-bar, .no-print { display: none !important; }
+    .main { padding: 0; max-width: 100%; }
+    .print-doc { border: none; padding: 0; }
+    body { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-area">
+    <span class="logo-name">Bruna Cavalheiro</span>
+    <span class="logo-sub">dermatologia clínica e estética</span>
+  </div>
+  <div class="header-divider"></div>
+  <span class="header-title">Plataforma de Orçamentos — Harmonização Facial</span>
+</div>
+
+<div class="stepper">
+  <div class="step active" id="step1">
+    <div class="step-num">1</div>
+    <div class="step-label">Dados do paciente</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step" id="step2">
+    <div class="step-num">2</div>
+    <div class="step-label">Protocolo de aplicação</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step" id="step3">
+    <div class="step-num">3</div>
+    <div class="step-label">Precificação</div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step" id="step4">
+    <div class="step-num">4</div>
+    <div class="step-label">Orçamento final</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- VIEW 1: DADOS DO PACIENTE -->
+  <div class="view active" id="view1">
+    <div class="panel">
+      <div class="panel-title">Dados do paciente</div>
+      <p class="panel-desc">Preencha as informações básicas antes de iniciar o protocolo.</p>
+      <div class="form-row">
+        <div class="field" style="grid-column: span 2;">
+          <label>Nome completo</label>
+          <input type="text" id="pac-nome" placeholder="Ex.: Maria Fernanda Silva">
+        </div>
+        <div class="field">
+          <label>Data de nascimento</label>
+          <input type="text" id="pac-idade" placeholder="DD/MM/AAAA" maxlength="10" oninput="formatarData(this)">
+        </div>
+      </div>
+      <div class="form-row two-col">
+        <div class="field">
+          <label>Sexo biológico</label>
+          <select id="pac-sexo">
+            <option value="">Selecione</option>
+            <option>Feminino</option>
+            <option>Masculino</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Fototipo (Fitzpatrick)</label>
+          <select id="pac-fototipo">
+            <option value="">Selecione</option>
+            <option>I — Muito claro</option>
+            <option>II — Claro</option>
+            <option>III — Médio</option>
+            <option>IV — Oliva</option>
+            <option>V — Escuro</option>
+            <option>VI — Muito escuro</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Foto do paciente</div>
+      <p class="panel-desc">Opcional. A foto será exibida no documento de orçamento.</p>
+      <div class="photo-upload" id="photoZone" onclick="document.getElementById('photoInput').click()">
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="previewPhoto(event)">
+        <img id="photoPreview" class="photo-preview" alt="Preview">
+        <div id="photoIcon" class="photo-upload-icon">📷</div>
+        <div class="photo-upload-text" id="photoText">Clique para adicionar foto do paciente</div>
+        <div class="photo-upload-sub" id="photoSub">JPG, PNG — tamanho máximo 5 MB</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Observações clínicas</div>
+      <p class="panel-desc">Anotações internas sobre o paciente ou o atendimento.</p>
+      <div class="field">
+        <textarea id="pac-obs" class="obs-field" placeholder="Ex.: Histórico de reações, alergias, procedimentos anteriores..."></textarea>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; gap:12px;">
+      <button class="btn btn-primary" onclick="irPara(2)">Continuar para protocolo →</button>
+    </div>
+  </div>
+
+  <!-- VIEW 2: PROTOCOLO -->
+  <div class="view" id="view2">
+    <div class="panel">
+      <div class="panel-title">Protocolo de aplicação — Ácido Hialurônico</div>
+      <p class="panel-desc">Defina a quantidade de ml para cada ponto. Pontos sem aplicação permanecem zerados.</p>
+
+      <!-- ESTRUTURA -->
+      <div class="tercio-block">
+        <div class="tercio-header">
+          <div class="tercio-label">Estrutura — Base</div>
+          <div class="tercio-sub" id="ml-ts">0 ml</div>
+        </div>
+        <div class="pontos-grid">
+          <div class="ponto-row" id="row-temporas">
+            <div class="ponto-nome">Têmporas</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('temporas',-0.5)">−</button>
+              <div class="ml-val" id="val-temporas">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('temporas',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-malar">
+            <div class="ponto-nome">Malar</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('malar',-0.5)">−</button>
+              <div class="ml-val" id="val-malar">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('malar',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-arco-zigomatico">
+            <div class="ponto-nome">Arco Zigomático</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('arco-zigomatico',-0.5)">−</button>
+              <div class="ml-val" id="val-arco-zigomatico">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('arco-zigomatico',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-piriforme">
+            <div class="ponto-nome">Piriforme</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('piriforme',-0.5)">−</button>
+              <div class="ml-val" id="val-piriforme">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('piriforme',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-mento">
+            <div class="ponto-nome">Mento</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('mento',-0.5)">−</button>
+              <div class="ml-val" id="val-mento">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('mento',0.5)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTORNO -->
+      <div class="tercio-block">
+        <div class="tercio-header">
+          <div class="tercio-label">Contorno</div>
+          <div class="tercio-sub" id="ml-tm">0 ml</div>
+        </div>
+        <div class="pontos-grid">
+          <div class="ponto-row" id="row-corpo-mandibular">
+            <div class="ponto-nome">Corpo Mandibular</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('corpo-mandibular',-0.5)">−</button>
+              <div class="ml-val" id="val-corpo-mandibular">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('corpo-mandibular',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-angulo-mandibular">
+            <div class="ponto-nome">Ângulo Mandibular</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('angulo-mandibular',-0.5)">−</button>
+              <div class="ml-val" id="val-angulo-mandibular">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('angulo-mandibular',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-pre-jowl">
+            <div class="ponto-nome">Pré-jowl</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('pre-jowl',-0.5)">−</button>
+              <div class="ml-val" id="val-pre-jowl">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('pre-jowl',0.5)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REJUVENESCIMENTO -->
+      <div class="tercio-block">
+        <div class="tercio-header">
+          <div class="tercio-label">Rejuvenescimento</div>
+          <div class="tercio-sub" id="ml-ti">0 ml</div>
+        </div>
+        <div class="pontos-grid">
+          <div class="ponto-row" id="row-olheiras">
+            <div class="ponto-nome">Olheiras</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('olheiras',-0.5)">−</button>
+              <div class="ml-val" id="val-olheiras">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('olheiras',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-nasogeniano">
+            <div class="ponto-nome">Nasogeniano<small>Bigode chinês</small></div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('nasogeniano',-0.5)">−</button>
+              <div class="ml-val" id="val-nasogeniano">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('nasogeniano',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-labiomentoniano">
+            <div class="ponto-nome">Labiomentoniano<small>Marionete</small></div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('labiomentoniano',-0.5)">−</button>
+              <div class="ml-val" id="val-labiomentoniano">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('labiomentoniano',0.5)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REFINAMENTO -->
+      <div class="tercio-block">
+        <div class="tercio-header">
+          <div class="tercio-label">Refinamento</div>
+          <div class="tercio-sub" id="ml-tr">0 ml</div>
+        </div>
+        <div class="pontos-grid">
+          <div class="ponto-row" id="row-labios">
+            <div class="ponto-nome">Lábios</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('labios',-0.5)">−</button>
+              <div class="ml-val" id="val-labios">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('labios',0.5)">+</button>
+            </div>
+          </div>
+          <div class="ponto-row" id="row-nariz">
+            <div class="ponto-nome">Nariz</div>
+            <div class="ml-control">
+              <button class="ml-btn" onclick="ajustar('nariz',-0.5)">−</button>
+              <div class="ml-val" id="val-nariz">0</div>
+              <span class="ml-unit">ml</span>
+              <button class="ml-btn" onclick="ajustar('nariz',0.5)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; gap:12px;">
+      <button class="btn btn-ghost" onclick="irPara(1)">← Voltar</button>
+      <button class="btn btn-primary" onclick="irPara(3)">Continuar para precificação →</button>
+    </div>
+  </div>
+
+  <!-- VIEW 3: PRECIFICAÇÃO -->
+  <div class="view" id="view3">
+    <div class="panel">
+      <div class="panel-title">Configuração de preços</div>
+      <p class="panel-desc">Defina os valores para calcular o orçamento automaticamente.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-card-title">Custo do produto (por seringa/ml)</div>
+          <div class="price-input-row">
+            <span class="currency-prefix">R$</span>
+            <input type="number" id="preco-produto" placeholder="0,00" min="0" step="0.01" value="" oninput="calcularTotal()">
+          </div>
+          <p style="font-size:11px; color:var(--ink-soft); margin-top:8px;">Preço de custo por ml do ácido hialurônico utilizado</p>
+        </div>
+        <div class="price-card">
+          <div class="price-card-title">Honorário médico (por ml aplicado)</div>
+          <div class="price-input-row">
+            <span class="currency-prefix">R$</span>
+            <input type="number" id="preco-honorario" placeholder="0,00" min="0" step="0.01" value="" oninput="calcularTotal()">
+          </div>
+          <p style="font-size:11px; color:var(--ink-soft); margin-top:8px;">Valor do trabalho médico por ml de produto aplicado</p>
+        </div>
+      </div>
+
+      <div class="price-card" style="margin-bottom:0; background: var(--white); border-color: var(--border);">
+        <div class="price-card-title">Produto utilizado</div>
+        <input type="text" id="nome-produto" placeholder="Ex.: Juvederm Voluma 1ml, Restylane 2ml..." style="margin-top:4px;">
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Resumo de volumes</div>
+      <p class="panel-desc">Conferência dos pontos selecionados e volumes definidos.</p>
+      <div id="resumo-volumes"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Procedimentos adicionais</div>
+      <p class="panel-desc">Adicione outros procedimentos ao orçamento — Botox, Bioestimulador Facial ou qualquer outro serviço do consultório.</p>
+
+      <div id="proc-lista"></div>
+
+      <button class="btn-add-proc" onclick="adicionarProc()">+ Adicionar procedimento</button>
+
+      <div class="proc-subtotal" id="proc-subtotal" style="display:none;">
+        <span>Subtotal procedimentos adicionais:</span>
+        <strong id="proc-subtotal-val">R$ 0,00</strong>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; gap:12px;">
+      <button class="btn btn-ghost" onclick="irPara(2)">← Voltar</button>
+      <button class="btn btn-primary" onclick="irPara(4)">Gerar orçamento →</button>
+    </div>
+  </div>
+
+  <!-- VIEW 4: ORÇAMENTO FINAL -->
+  <div class="view" id="view4">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+      <button class="btn btn-ghost" onclick="irPara(3)">← Editar</button>
+      <div style="display:flex; gap:12px;">
+        <button class="btn btn-primary" onclick="imprimirSemCabecalho()">🖨 Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+
+    <div class="print-doc" id="printDoc">
+      <div class="print-header">
+        <div>
+          <div class="print-logo-name">Bruna Cavalheiro</div>
+
+        </div>
+        <div class="print-doc-info">
+          <div style="font-size:14px; font-weight:500; color:var(--ink); margin-bottom:4px;">Orçamento Médico</div>
+          <div id="print-data"></div>
+          <div id="print-num"></div>
+        </div>
+      </div>
+
+      <div class="print-paciente-box">
+        <div style="display:flex; gap:32px; flex:1; align-items:center;">
+          <div class="print-paciente-field">
+            <div class="print-paciente-label">Paciente</div>
+            <div class="print-paciente-val" id="print-nome">—</div>
+          </div>
+          <div class="print-paciente-field">
+            <div class="print-paciente-label">Data de nascimento</div>
+            <div class="print-paciente-val" id="print-idade">—</div>
+          </div>
+          <div class="print-paciente-field">
+            <div class="print-paciente-label">Sexo</div>
+            <div class="print-paciente-val" id="print-sexo">—</div>
+          </div>
+          <div class="print-paciente-field">
+            <div class="print-paciente-label">Fototipo</div>
+            <div class="print-paciente-val" id="print-fototipo">—</div>
+          </div>
+        </div>
+        <img id="print-foto" style="display:none; width:72px; height:88px; object-fit:cover; border-radius:6px; border:2px solid var(--sand-light);" alt="Foto do paciente">
+      </div>
+
+      <div style="background: var(--sand-pale); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 8px;">
+        <span style="font-size: 12px; color: var(--ink-soft);">Procedimento:</span>
+        <span style="font-size: 13px; font-weight: 500; color: var(--ink); margin-left: 8px;">Harmonização Facial Full Face — Ácido Hialurônico</span>
+        <span style="font-size: 12px; color: var(--ink-soft); margin-left: 16px;">Produto:</span>
+        <span style="font-size: 13px; font-weight: 500; color: var(--ink); margin-left: 4px;" id="print-produto">—</span>
+      </div>
+
+      <div id="print-itens"></div>
+
+      <div id="print-procs-section" style="display:none;">
+        <div class="print-title-section">Procedimentos adicionais</div>
+        <div id="print-procs-itens"></div>
+      </div>
+
+      <div class="print-total-area" style="flex-direction: column; align-items: stretch; gap: 0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom: 12px; border-bottom: 1px solid var(--sand-light);">
+          <div>
+            <div class="print-total-label" style="font-size:15px;">Total geral</div>
+            <div style="font-size: 12px; color: var(--ink-soft); margin-top: 2px;" id="print-total-ml">— ml total de ácido hialurônico</div>
+          </div>
+          <div class="print-total-val" id="print-total-val" style="font-size:22px;">R$ —</div>
+        </div>
+        <div id="print-desconto-row" style="display:none; padding-top: 12px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="background:var(--sand); color:#fff; font-size:11px; font-weight:500; padding:3px 10px; border-radius:20px; letter-spacing:0.04em;">10% à vista</span>
+            <span style="font-size:13px; color:var(--ink-soft);">Desconto para pagamento à vista</span>
+          </div>
+          <span style="font-size:14px; color:var(--sand-deep); font-weight:500;" id="print-desconto-val">− R$ —</span>
+        </div>
+        <div id="print-total-vista-row" style="display:none; padding-top: 10px; border-top: 1.5px solid var(--sand); margin-top: 10px; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--ink);">Total à vista</div>
+            <div style="font-size:11px; color:var(--ink-soft); margin-top:1px;">Com desconto de 10%</div>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--sand-deep); font-weight:500;" id="print-total-vista-val">R$ —</div>
+        </div>
+      </div>
+
+      <div id="print-obs-section" style="display:none;" class="print-nota">
+        <strong>Observações clínicas:</strong> <span id="print-obs-texto"></span>
+      </div>
+
+      <div class="print-footer">
+        Este orçamento médico não substitui a consulta presencial.<br>
+        Valores válidos por 30 dias a partir da data de emissão. Sujeito a alterações sem aviso prévio.<br>
+        <strong>Dra. Bruna Cavalheiro — CRM/RJ 52123131-6</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUMMARY BAR -->
+<div class="summary-bar" id="summaryBar" style="display:none">
+  <div class="summary-totals">
+    <div class="summary-item">
+      <div class="summary-num" id="bar-ml">0</div>
+      <div class="summary-lbl">ml total</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num" id="bar-pontos">0</div>
+      <div class="summary-lbl">pontos ativos</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num" id="bar-valor">R$ —</div>
+      <div class="summary-lbl">valor estimado</div>
+    </div>
+  </div>
+  <button class="btn btn-primary" onclick="irPara(4)">Gerar orçamento →</button>
+</div>
+
+<script>
+const pontos = {
+  // Estrutura
+  temporas:          { nome: 'Têmporas',        sub: '',               tercio: 'ts', val: 0 },
+  malar:             { nome: 'Malar',            sub: '',               tercio: 'ts', val: 0 },
+  'arco-zigomatico': { nome: 'Arco Zigomático',  sub: '',               tercio: 'ts', val: 0 },
+  piriforme:         { nome: 'Piriforme',         sub: '',               tercio: 'ts', val: 0 },
+  mento:             { nome: 'Mento',             sub: '',               tercio: 'ts', val: 0 },
+  // Contorno
+  'corpo-mandibular':  { nome: 'Corpo Mandibular',  sub: '', tercio: 'tm', val: 0 },
+  'angulo-mandibular': { nome: 'Ângulo Mandibular', sub: '', tercio: 'tm', val: 0 },
+  'pre-jowl':          { nome: 'Pré-jowl',          sub: '', tercio: 'tm', val: 0 },
+  // Rejuvenescimento
+  olheiras:       { nome: 'Olheiras',       sub: '',               tercio: 'ti', val: 0 },
+  nasogeniano:    { nome: 'Nasogeniano',    sub: 'Bigode chinês',  tercio: 'ti', val: 0 },
+  labiomentoniano:{ nome: 'Labiomentoniano',sub: 'Marionete',      tercio: 'ti', val: 0 },
+  // Refinamento
+  labios: { nome: 'Lábios', sub: '', tercio: 'tr', val: 0 },
+  nariz:  { nome: 'Nariz',  sub: '', tercio: 'tr', val: 0 },
+};
+
+const tercioNomes = {
+  ts: 'Estrutura — Base',
+  tm: 'Contorno',
+  ti: 'Rejuvenescimento',
+  tr: 'Refinamento'
+};
+
+const PROC_SUGESTOES = [
+  'Botox (Toxina Botulínica)',
+  'Bioestimulador Facial',
+  'Skinbooster',
+  'Fio de PDO',
+  'Peeling Químico',
+  'Limpeza de Pele',
+  'Microagulhamento',
+  'Luz Pulsada',
+  'Outro procedimento',
+];
+
+let currentView = 1;
+let procIdCounter = 0;
+let procedimentos = [];
+
+function irPara(n) {
+  document.getElementById('view' + currentView).classList.remove('active');
+  document.getElementById('step' + currentView).classList.remove('active');
+  document.getElementById('step' + currentView).classList.add('done');
+  currentView = n;
+  document.getElementById('view' + n).classList.add('active');
+  for(let i=1;i<=4;i++){
+    const s = document.getElementById('step'+i);
+    s.classList.remove('active','done');
+    if(i<n) s.classList.add('done');
+    if(i===n) s.classList.add('active');
+  }
+  document.getElementById('summaryBar').style.display = (n===2||n===3) ? 'flex' : 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===3) renderResumoVolumes();
+  if(n===4) renderOrcamento();
+}
+
+function ajustar(ponto, delta) {
+  const atual = pontos[ponto].val;
+  const novo = Math.max(0, Math.round((atual + delta) * 10) / 10);
+  pontos[ponto].val = novo;
+  document.getElementById('val-'+ponto).textContent = novo % 1 === 0 ? novo : novo.toFixed(1);
+  const row = document.getElementById('row-'+ponto);
+  if(novo > 0) row.classList.add('active'); else row.classList.remove('active');
+  atualizarTotais();
+}
+
+function atualizarTotais() {
+  let ts=0, tm=0, ti=0, tr=0;
+  for(const [k,p] of Object.entries(pontos)) {
+    if(p.tercio==='ts') ts += p.val;
+    if(p.tercio==='tm') tm += p.val;
+    if(p.tercio==='ti') ti += p.val;
+    if(p.tercio==='tr') tr += p.val;
+  }
+  const fmt = v => v % 1===0 ? v+'ml' : v.toFixed(1)+'ml';
+  document.getElementById('ml-ts').textContent = fmt(ts);
+  document.getElementById('ml-tm').textContent = fmt(tm);
+  document.getElementById('ml-ti').textContent = fmt(ti);
+  document.getElementById('ml-tr').textContent = fmt(tr);
+  const total = ts+tm+ti+tr;
+  const ativos = Object.values(pontos).filter(p=>p.val>0).length;
+  document.getElementById('bar-ml').textContent = total % 1===0 ? total : total.toFixed(1);
+  document.getElementById('bar-pontos').textContent = ativos;
+  calcularTotal();
+}
+
+function calcularTotal() {
+  const produto = parseFloat(document.getElementById('preco-produto')?.value)||0;
+  const honorario = parseFloat(document.getElementById('preco-honorario')?.value)||0;
+  const totalMl = Object.values(pontos).reduce((s,p)=>s+p.val,0);
+  const valorAH = (produto + honorario) * totalMl;
+  const valorProcs = procedimentos.reduce((s,p)=>s+(parseFloat(p.preco)||0),0);
+  const total = valorAH + valorProcs;
+  document.getElementById('bar-valor').textContent = total > 0 ? 'R$ ' + total.toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'R$ —';
+}
+
+/* ---- PROCEDIMENTOS ADICIONAIS ---- */
+
+function adicionarProc() {
+  const id = ++procIdCounter;
+  procedimentos.push({ id, tipo: '', obs: '', preco: '', descricao: '' });
+  renderProcLista();
+}
+
+function removerProc(id) {
+  procedimentos = procedimentos.filter(p => p.id !== id);
+  renderProcLista();
+  calcularTotal();
+}
+
+function atualizarProc(id, campo, valor) {
+  const p = procedimentos.find(p => p.id === id);
+  if(p) p[campo] = valor;
+  atualizarSubtotalProcs();
+  calcularTotal();
+}
+
+function toggleDescField(id, selectVal) {
+  const desc = document.getElementById('proc-desc-'+id);
+  if(desc) desc.style.display = selectVal === 'Outro procedimento' ? 'block' : 'none';
+  atualizarProc(id, 'tipo', selectVal);
+}
+
+function atualizarSubtotalProcs() {
+  const total = procedimentos.reduce((s,p)=>s+(parseFloat(p.preco)||0),0);
+  const el = document.getElementById('proc-subtotal');
+  if(procedimentos.length > 0) {
+    el.style.display = 'flex';
+    document.getElementById('proc-subtotal-val').textContent = 'R$ ' + total.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function renderProcLista() {
+  const lista = document.getElementById('proc-lista');
+  if(procedimentos.length === 0) { lista.innerHTML = ''; atualizarSubtotalProcs(); return; }
+  const opcoesHtml = PROC_SUGESTOES.map(s => '<option value="'+s+'">'+s+'</option>').join('');
+  lista.innerHTML = procedimentos.map(p => {
+    return '<div class="proc-item" id="proc-item-'+p.id+'">'
+      + '<div>'
+      +   '<div class="proc-field-label">Procedimento</div>'
+      +   '<select onchange="toggleDescField('+p.id+', this.value)">'
+      +     '<option value="">Selecione...</option>'
+      +     opcoesHtml
+      +   '</select>'
+      +   '<div id="proc-desc-'+p.id+'" style="display:none; margin-top:8px;">'
+      +     '<input type="text" placeholder="Descreva o procedimento..." oninput="atualizarProc('+p.id+',\'descricao\',this.value)">'
+      +   '</div>'
+      + '</div>'
+      + '<div>'
+      +   '<div class="proc-field-label">Observação / detalhe</div>'
+      +   '<input type="text" placeholder="Ex.: 50 unidades, região frontal..." oninput="atualizarProc('+p.id+',\'obs\',this.value)">'
+      + '</div>'
+      + '<div>'
+      +   '<div class="proc-field-label">Valor (R$)</div>'
+      +   '<div class="proc-price-wrap">'
+      +     '<span class="proc-price-prefix">R$</span>'
+      +     '<input type="number" min="0" step="0.01" placeholder="0,00" oninput="atualizarProc('+p.id+',\'preco\',this.value)">'
+      +   '</div>'
+      + '</div>'
+      + '<button class="proc-remove" onclick="removerProc('+p.id+')" title="Remover">&times;</button>'
+      + '</div>';
+  }).join('');
+  atualizarSubtotalProcs();
+}
+
+/* ---- RESUMO VOLUMES ---- */
+
+function renderResumoVolumes() {
+  const el = document.getElementById('resumo-volumes');
+  const ativos = Object.entries(pontos).filter(([,p])=>p.val>0);
+  if(ativos.length===0){
+    el.innerHTML = '<p style="color:var(--ink-soft); font-size:13px; padding:12px 0;">Nenhum ponto selecionado ainda. Volte ao protocolo para definir os volumes.</p>';
+    return;
+  }
+  const produto = parseFloat(document.getElementById('preco-produto')?.value)||0;
+  const honorario = parseFloat(document.getElementById('preco-honorario')?.value)||0;
+  const pUnit = produto + honorario;
+  let html = '';
+  const grupos = {ts:[], tm:[], ti:[], tr:[]};
+  for(const [k,p] of Object.entries(pontos)) if(p.val>0) grupos[p.tercio].push([k,p]);
+  for(const [tid, items] of Object.entries(grupos)) {
+    if(!items.length) continue;
+    html += '<div class="orcamento-tercio-title">'+tercioNomes[tid]+'</div>';
+    for(const [k,p] of items) {
+      const vUnit = pUnit > 0 ? 'R$ ' + (p.val*pUnit).toLocaleString('pt-BR',{minimumFractionDigits:2}) : '—';
+      const mlStr = p.val % 1===0 ? p.val : p.val.toFixed(1);
+      html += '<div class="orcamento-row"><span class="orcamento-ponto">'+p.nome+'</span><span class="orcamento-ml">'+mlStr+' ml</span><span class="orcamento-price">'+vUnit+'</span></div>';
+    }
+  }
+  const totalMl = Object.values(pontos).reduce((s,p)=>s+p.val,0);
+  const totalValAH = pUnit * totalMl;
+  const totalProcs = procedimentos.reduce((s,p)=>s+(parseFloat(p.preco)||0),0);
+  const totalGeral = totalValAH + totalProcs;
+  if(pUnit>0 || totalProcs>0) {
+    html += '<div class="total-row"><span class="total-label">Total geral</span><span class="total-value">R$ '+totalGeral.toLocaleString('pt-BR',{minimumFractionDigits:2})+'</span></div>';
+  }
+  el.innerHTML = html;
+}
+
+/* ---- ORÇAMENTO FINAL ---- */
+
+function renderOrcamento() {
+  const now = new Date();
+  document.getElementById('print-data').textContent = 'Data: ' + now.toLocaleDateString('pt-BR');
+  document.getElementById('print-num').textContent = 'Ref: ' + Math.random().toString(36).substr(2,8).toUpperCase();
+  document.getElementById('print-nome').textContent = document.getElementById('pac-nome').value || '—';
+  document.getElementById('print-idade').textContent = document.getElementById('pac-idade').value || '—';
+  document.getElementById('print-sexo').textContent = document.getElementById('pac-sexo').value || '—';
+  document.getElementById('print-fototipo').textContent = document.getElementById('pac-fototipo').value || '—';
+  document.getElementById('print-produto').textContent = document.getElementById('nome-produto')?.value || '—';
+
+  const foto = document.getElementById('photoPreview');
+  const printFoto = document.getElementById('print-foto');
+  if(foto.style.display !== 'none') {
+    printFoto.src = foto.src;
+    printFoto.style.display = 'block';
+  } else { printFoto.style.display = 'none'; }
+
+  const obs = document.getElementById('pac-obs').value.trim();
+  if(obs) {
+    document.getElementById('print-obs-section').style.display = 'block';
+    document.getElementById('print-obs-texto').textContent = obs;
+  } else {
+    document.getElementById('print-obs-section').style.display = 'none';
+  }
+
+  const produto = parseFloat(document.getElementById('preco-produto')?.value)||0;
+  const honorario = parseFloat(document.getElementById('preco-honorario')?.value)||0;
+  const pUnit = produto + honorario;
+  const ativos = Object.entries(pontos).filter(([,p])=>p.val>0);
+  const grupos = {ts:[], tm:[], ti:[], tr:[]};
+  for(const [k,p] of ativos) grupos[p.tercio].push([k,p]);
+
+  let html = '';
+  for(const [tid, items] of Object.entries(grupos)) {
+    if(!items.length) continue;
+    html += '<div class="print-title-section">'+tercioNomes[tid]+'</div>';
+    for(const [k,p] of items) {
+      const mlStr = p.val % 1===0 ? p.val : p.val.toFixed(1);
+      const sub = p.sub ? ' <span style="font-size:11px; color:var(--ink-soft);">('+p.sub+')</span>' : '';
+      const vStr = pUnit>0 ? 'R$ '+(p.val*pUnit).toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'Sob consulta';
+      html += '<div class="print-item-row"><span>'+p.nome+sub+'</span><span style="display:flex;gap:24px;align-items:center;"><span style="color:var(--ink-soft);font-size:12px;">'+mlStr+' ml</span><span style="font-weight:500;min-width:90px;text-align:right;">'+vStr+'</span></span></div>';
+    }
+  }
+  if(ativos.length===0) {
+    html = '<p style="font-size:13px;color:var(--ink-soft);padding:16px 0;">Nenhum ponto de aplicação foi definido.</p>';
+  }
+  document.getElementById('print-itens').innerHTML = html;
+
+  const procsAtivos = procedimentos.filter(p => p.tipo || p.descricao);
+  if(procsAtivos.length > 0) {
+    document.getElementById('print-procs-section').style.display = 'block';
+    let procsHtml = '';
+    for(const p of procsAtivos) {
+      const nome = p.tipo === 'Outro procedimento' ? (p.descricao || 'Procedimento') : (p.tipo || 'Procedimento');
+      const detalhe = p.obs ? ' <span style="font-size:11px;color:var(--ink-soft);">— '+p.obs+'</span>' : '';
+      const preco = parseFloat(p.preco)||0;
+      const vStr = preco > 0 ? 'R$ '+preco.toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'Sob consulta';
+      procsHtml += '<div class="print-item-row"><span>'+nome+detalhe+'</span><span style="font-weight:500;min-width:90px;text-align:right;">'+vStr+'</span></div>';
+    }
+    document.getElementById('print-procs-itens').innerHTML = procsHtml;
+  } else {
+    document.getElementById('print-procs-section').style.display = 'none';
+  }
+
+  const totalMl = Object.values(pontos).reduce((s,p)=>s+p.val,0);
+  const mlStr = totalMl % 1===0 ? totalMl : totalMl.toFixed(1);
+  document.getElementById('print-total-ml').textContent = mlStr + ' ml de ácido hialurônico';
+  const totalValAH = pUnit * totalMl;
+  const totalProcs = procedimentos.reduce((s,p)=>s+(parseFloat(p.preco)||0),0);
+  const totalGeral = totalValAH + totalProcs;
+  const showVal = pUnit>0 || totalProcs>0;
+
+  document.getElementById('print-total-val').textContent = showVal ? 'R$ '+totalGeral.toLocaleString('pt-BR',{minimumFractionDigits:2}) : 'Sob consulta';
+
+  const descontoRow = document.getElementById('print-desconto-row');
+  const vistaRow = document.getElementById('print-total-vista-row');
+  if(showVal && totalGeral > 0) {
+    const desconto = totalGeral * 0.10;
+    const totalVista = totalGeral - desconto;
+    descontoRow.style.display = 'flex';
+    vistaRow.style.display = 'flex';
+    document.getElementById('print-desconto-val').textContent = '− R$ ' + desconto.toLocaleString('pt-BR',{minimumFractionDigits:2});
+    document.getElementById('print-total-vista-val').textContent = 'R$ ' + totalVista.toLocaleString('pt-BR',{minimumFractionDigits:2});
+  } else {
+    descontoRow.style.display = 'none';
+    vistaRow.style.display = 'none';
+  }
+}
+
+function imprimirSemCabecalho() {
+  const conteudo = document.getElementById('printDoc').innerHTML;
+  const popup = window.open('', '_blank', 'width=900,height=700');
+  popup.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title> </title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sand: #C4A48A; --sand-light: #E8D8CA; --sand-pale: #F5EEE8;
+    --sand-deep: #9B7B60; --sand-dark: #6B5240; --ink: #2C1F14;
+    --ink-mid: #5C4A38; --ink-soft: #8A7060; --white: #FDFAF7;
+    --border: #DDD0C4; --border-light: #EDE3DB; --radius-sm: 6px; --radius: 12px;
+  }
+  body { font-family: 'Inter', sans-serif; background: #fff; color: #2C1F14; font-size: 13px; line-height: 1.6; padding: 0; margin: 0; }
+  @page { margin: 1.2cm; size: A4; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .print-doc { padding: 32px; }
+  .print-header { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:20px; border-bottom:2px solid #E8D8CA; margin-bottom:24px; }
+  .print-logo-name { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:400; color:#C4A48A; }
+  .print-logo-sub { font-family:'Cormorant Garamond',serif; font-size:13px; color:#8A7060; font-style:italic; margin-top:2px; }
+  .print-doc-info { text-align:right; font-size:12px; color:#8A7060; }
+  .print-paciente-box { background:#F5EEE8; border-radius:6px; padding:14px 18px; margin-bottom:20px; display:flex; gap:28px; flex-wrap:wrap; align-items:center; }
+  .print-paciente-field { font-size:13px; }
+  .print-paciente-label { font-size:10px; color:#8A7060; text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+  .print-paciente-val { font-weight:500; color:#2C1F14; }
+  .print-title-section { font-family:'Cormorant Garamond',serif; font-size:16px; color:#2C1F14; margin:18px 0 10px; padding-bottom:5px; border-bottom:1px solid #EDE3DB; }
+  .print-item-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #EDE3DB; font-size:13px; }
+  .print-total-area { background:#F5EEE8; border-radius:6px; padding:16px 20px; margin-top:16px; flex-direction:column; align-items:stretch; gap:0; display:flex; }
+  .print-total-label { font-family:'Cormorant Garamond',serif; font-size:15px; color:#2C1F14; }
+  .print-total-val { font-family:'Cormorant Garamond',serif; font-size:22px; color:#9B7B60; font-weight:500; }
+  .print-nota { font-style:italic; background:#F5EEE8; border-left:3px solid #E8D8CA; padding:10px 14px; border-radius:0 6px 6px 0; font-size:12px; color:#8A7060; margin-top:14px; }
+  .print-footer { margin-top:28px; padding-top:14px; border-top:1px solid #EDE3DB; font-size:11px; color:#8A7060; text-align:center; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="print-doc">${conteudo}</div>
+<script>window.onload = function(){ window.print(); window.onafterprint = function(){ window.close(); }; }<\/script>
+</body>
+</html>`);
+  popup.document.close();
+}
+
+function previewPhoto(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const preview = document.getElementById('photoPreview');
+    preview.src = ev.target.result;
+    preview.style.display = 'block';
+    document.getElementById('photoIcon').style.display = 'none';
+    document.getElementById('photoText').textContent = 'Foto carregada \u2713';
+    document.getElementById('photoSub').textContent = 'Clique para trocar';
+  };
+  reader.readAsDataURL(file);
+}
+
+function formatarData(input) {
+  let v = input.value.replace(/\D/g,'');
+  if(v.length>2) v = v.slice(0,2)+'/'+v.slice(2);
+  if(v.length>5) v = v.slice(0,5)+'/'+v.slice(5,9);
+  input.value = v;
+}
+</script>
+
+</body>
+</html>
